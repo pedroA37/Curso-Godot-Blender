@@ -7,7 +7,20 @@ signal golpeado(vidas)
 
 var vidas := 3
 var invulnerable := false
+var cuadros := 0
 
 
 func _on_body_entered(_body: Node2D) -> void:
-	pass
+	if invulnerable:
+		return
+	golpeado.emit(vidas)
+	vidas -= 1
+	invulnerable = true
+	cuadros = 30
+
+
+func _process(_delta: float) -> void:
+	if invulnerable:
+		cuadros -= 1
+		if cuadros <= 0:
+			invulnerable = false
