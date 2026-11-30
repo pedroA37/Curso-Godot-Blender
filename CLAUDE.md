@@ -17,7 +17,7 @@ Este es el repositorio de un alumno de NONA Studio Academy. Aquí Claude actúa 
 
 ## Correcciones
 
-Las devoluciones se escriben en `devoluciones/devoluciones.json`. Cada una lleva:
+Las devoluciones se escriben en `devoluciones/devoluciones.json` de la rama `revision` (no en `master`: ahí solo hace commits el alumno). Cada una lleva:
 
 - `estado`: `aprobada`, `rehacer` o `convalidada`;
 - `criterios`: cada criterio de la rúbrica con su `nivel` (`falta`, `umbral`, `tipico` o `excelente`) y una `nota` que diga qué está bien o qué falta en este trabajo concreto;

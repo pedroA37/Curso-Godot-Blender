@@ -8,9 +8,9 @@ Repositorio de entregas del curso «Videojuegos desde cero». Las clases se nomb
 | --- | --- |
 | `ejercicios/<clase>/` | El proyecto o los archivos de cada clase. Si tiene `tests/`, la revisión automática lo corrige en cada push |
 | `entregas/<clase>.json` | El archivo que descarga la plataforma al entregar |
-| `devoluciones/devoluciones.json` | Las devoluciones de cada clase, que la plataforma muestra |
-| `resultados/` | Lo que escribe la revisión automática |
 | `.github/workflows/revisar.yml` | La revisión automática con Godot 4.7.2 |
+
+Los resultados de la revisión automática y las devoluciones viven en la rama `revision`, que escribe solo la plataforma. Así ningún bot hace commits en `master` y el push nunca choca.
 
 ## Clases del formato anterior
 

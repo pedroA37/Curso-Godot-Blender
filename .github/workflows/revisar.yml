@@ -1,14 +1,22 @@
 # Revisión automática de NONA Studio Academy.
 # Copia este archivo en .github/workflows/revisar.yml de tu repositorio.
 # En cada push a la carpeta ejercicios/, corre las pruebas de cada ejercicio con Godot
-# y guarda el resultado en resultados/<ejercicio>.json, que es lo que lee el botón «Revisar».
+# y guarda el resultado en resultados/<ejercicio>.json de la rama «revision», que es lo que lee el botón «Revisar».
+# Los resultados van a su propia rama para no hacer commits en la tuya: así tu próximo push nunca choca.
 name: Revisión automática
 
 on:
   push:
+    branches-ignore:
+      - revision
     paths:
       - "ejercicios/**"
   workflow_dispatch:
+
+# Si subes dos veces seguidas, la revisión vieja se cancela y queda la del último push.
+concurrency:
+  group: revision
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -28,25 +36,36 @@ jobs:
 
       - name: Correr las pruebas de cada ejercicio
         run: |
-          mkdir -p resultados
+          mkdir -p "$RUNNER_TEMP/resultados"
           for d in ejercicios/*/; do
             n=$(basename "$d")
             [ -f "$d/tests/correr.gd" ] || continue
-            rm -f "resultados/$n.json"
             ./godot --headless --path "$d" --import > /dev/null 2>&1 || true
-            timeout 180 ./godot --headless --path "$d" --script res://tests/correr.gd -- --salida "$PWD/resultados/$n.json" --commit "$GITHUB_SHA" || true
-            if [ ! -f "resultados/$n.json" ]; then
-              printf '{"clase":"%s","commit":"%s","aprobado":false,"aprobadas":0,"total":1,"pruebas":[{"nombre":"El proyecto se ejecuta","ok":false,"mensaje":"Godot no pudo correr el ejercicio. Abre el proyecto en Godot y revisa que no tenga errores."}]}' "$n" "$GITHUB_SHA" > "resultados/$n.json"
+            timeout 180 ./godot --headless --path "$d" --script res://tests/correr.gd -- --salida "$RUNNER_TEMP/resultados/$n.json" --commit "$GITHUB_SHA" || true
+            if [ ! -f "$RUNNER_TEMP/resultados/$n.json" ]; then
+              printf '{"clase":"%s","commit":"%s","aprobado":false,"aprobadas":0,"total":1,"pruebas":[{"nombre":"El proyecto se ejecuta","ok":false,"mensaje":"Godot no pudo correr el ejercicio. Abre el proyecto en Godot y revisa que no tenga errores."}]}' "$n" "$GITHUB_SHA" > "$RUNNER_TEMP/resultados/$n.json"
             fi
           done
 
-      - name: Guardar los resultados
+      - name: Guardar los resultados en la rama revision
         run: |
-          rm -f godot godot.zip
-          git config user.name "Revisión automática"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "Revisión automática"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rev="$RUNNER_TEMP/rama-revision"
+          if git fetch --depth=1 origin revision; then
+            git worktree add "$rev" FETCH_HEAD
+          else
+            git worktree add --orphan -b revision "$rev"
+          fi
+          mkdir -p "$rev/resultados"
+          cp "$RUNNER_TEMP"/resultados/*.json "$rev/resultados/" 2>/dev/null || true
+          cd "$rev"
           git add resultados
           git diff --cached --quiet && exit 0
-          git commit -m "Resultados de la revisión automática [skip ci]"
-          git pull --rebase
-          git push
+          git commit -m "Resultados de ${GITHUB_SHA::7}"
+          # Si el docente subió una devolución mientras tanto, se trae y se reintenta.
+          for i in 1 2 3; do
+            git push origin HEAD:refs/heads/revision && exit 0
+            git fetch origin revision && git rebase FETCH_HEAD || exit 1
+          done
+          exit 1
