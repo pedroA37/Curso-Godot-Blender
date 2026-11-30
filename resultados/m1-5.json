@@ -1,28 +1,28 @@
 {
-  "aprobadas": 1,
+  "aprobadas": 3,
   "aprobado": false,
   "clase": "m1-5",
-  "commit": "e6d1b62f5fca51744dba5d5e5b91aab3852de849",
-  "fecha": "2026-11-28T03:50:44Z",
+  "commit": "f8f30e6621779a355204b83d1e146c80c95888cf",
+  "fecha": "2026-11-30T17:49:36Z",
   "godot": "4.7.2-stable (official)",
   "pruebas": [
     {
-      "mensaje": "Después del primer contacto, vidas debería valer 2 y vale 3.",
+      "mensaje": "",
       "nombre": "Un enemigo resta una vida",
-      "ok": false
+      "ok": true
     },
     {
-      "mensaje": "Con el primer golpe, la señal tendría que llevar 2 y llevó nada. ¿Se emite antes o después de restar?",
+      "mensaje": "Con el primer golpe, la señal tendría que llevar 2 y llevó 3. ¿Se emite antes o después de restar?",
       "nombre": "La señal golpeado avisa el valor nuevo",
       "ok": false
     },
     {
-      "mensaje": "Un segundo enemigo llegó a los 0,15 s del primero y vidas quedó en 3. Durante la invulnerabilidad los golpes nuevos no cuentan.",
+      "mensaje": "",
       "nombre": "Durante la ventana no hay más daño",
-      "ok": false
+      "ok": true
     },
     {
-      "mensaje": "Un enemigo quedó encima 0,75 s y vidas vale 3; debería valer 1. Al terminar la ventana nadie vuelve a avisar: hay que preguntar qué toca al jugador.",
+      "mensaje": "Un enemigo quedó encima 0,75 s y vidas vale 2; debería valer 1. Al terminar la ventana nadie vuelve a avisar: hay que preguntar qué toca al jugador.",
       "nombre": "El contacto sostenido vuelve a doler",
       "ok": false
     },
