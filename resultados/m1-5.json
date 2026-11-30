@@ -1,0 +1,41 @@
+{
+  "aprobadas": 3,
+  "aprobado": false,
+  "clase": "m1-5",
+  "commit": "01031797c360764641ba267b7143db5427374e72",
+  "fecha": "2026-11-30T19:36:37Z",
+  "godot": "4.7.2-stable (official)",
+  "pruebas": [
+    {
+      "mensaje": "",
+      "nombre": "Un enemigo resta una vida",
+      "ok": true
+    },
+    {
+      "mensaje": "Con el primer golpe, la señal tendría que llevar 2 y llevó 3. ¿Se emite antes o después de restar?",
+      "nombre": "La señal golpeado avisa el valor nuevo",
+      "ok": false
+    },
+    {
+      "mensaje": "",
+      "nombre": "Durante la ventana no hay más daño",
+      "ok": true
+    },
+    {
+      "mensaje": "Un enemigo quedó encima 0,75 s y vidas vale 2; debería valer 1. Al terminar la ventana nadie vuelve a avisar: hay que preguntar qué toca al jugador.",
+      "nombre": "El contacto sostenido vuelve a doler",
+      "ok": false
+    },
+    {
+      "mensaje": "No hubo un segundo golpe con el enemigo encima, así que no se pudo medir la ventana. Resuelve primero la prueba del contacto sostenido.",
+      "nombre": "La ventana dura medio segundo",
+      "ok": false
+    },
+    {
+      "mensaje": "",
+      "nombre": "La detección sigue encendida",
+      "ok": true
+    }
+  ],
+  "total": 6
+}
