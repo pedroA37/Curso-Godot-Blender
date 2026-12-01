@@ -12,15 +12,6 @@ Repositorio de entregas del curso «Videojuegos desde cero». Las clases se nomb
 
 Los resultados de la revisión automática y las devoluciones viven en la rama `revision`, que escribe solo la plataforma. Así ningún bot hace commits en `master` y el push nunca choca.
 
-## Clases del formato anterior
+## Formato anterior
 
-Las cuatro clases del formato anterior se convalidaron y se movieron a la estructura actual:
-
-| Antes | Ahora | Clases que cubre |
-| --- | --- | --- |
-| `clase-01/` | `ejercicios/m1-1/` | Módulo 1 - Clases 1 y 2 |
-| `clase-02/` | `ejercicios/m1-3/` | Módulo 1 - Clases 3 y 4 |
-| `clase-03/` | `ejercicios/m4-2/` | Módulo 4 - Clase 2 (y la 1, sin archivos) |
-| `clase-04/` | `ejercicios/m1-5-dodge-the-creeps/` | Práctica previa a Módulo 1 - Clase 5; no se corrige |
-
-Cada clase convalidada tiene su `entregas/<clase>.json`, que dice de dónde viene y en qué carpeta está.
+El curso se rehízo desde cero el 1/12/2026 y todas las clases se cursan de nuevo. Lo hecho en el formato anterior quedó en `archivo/formato-anterior/` (`clase-01` a `clase-04` y sus entregas), sin corrección.
