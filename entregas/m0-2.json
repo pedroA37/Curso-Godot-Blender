@@ -1,0 +1,149 @@
+{
+  "curso": "videojuegos-desde-cero",
+  "clase": "m0-2",
+  "fecha": "2026-12-01T11:18:05.372Z",
+  "texto": "Es muy buen material para comenzar a utilizar git. Recomendacion hacer un curso intensivo de git",
+  "ia": false,
+  "iaPara": "",
+  "tiempoActivo": 715,
+  "resumen": {
+    "entender": [
+      12,
+      12
+    ],
+    "taller": [
+      5,
+      5
+    ],
+    "control": [
+      1,
+      1
+    ],
+    "explicar": [
+      3,
+      3
+    ]
+  },
+  "version": "1.0",
+  "intentos": 1,
+  "estaciones": {
+    "entender": {
+      "pasos": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true
+      },
+      "clasif": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true,
+        "7": true
+      }
+    },
+    "taller": {
+      "chk": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true
+      },
+      "notas": {}
+    },
+    "control": {
+      "empezado": true,
+      "confianza": 3,
+      "prevision": 5,
+      "hecho": true,
+      "elec": {
+        "0": 1,
+        "1": 2,
+        "2": 1,
+        "3": 1,
+        "4": 2
+      },
+      "aciertos": 5
+    },
+    "explicar": {
+      "txt": {
+        "0": "Perderia respaldo de mis archivos",
+        "1": "Porque es parte de la cache del programa y se autogenera al inciar el proyecto\n",
+        "2": "En caso de incompatibilidad mutlidispositivo"
+      },
+      "cmp": {
+        "0": true,
+        "1": true,
+        "2": true
+      }
+    },
+    "profundizar": {},
+    "entregar": {}
+  },
+  "medidas": {
+    "recuerdo": [
+      {
+        "key": "m1-5-0",
+        "f": "2026-11-30",
+        "r": "si",
+        "primera": "2026-11-30",
+        "grupo": "control"
+      },
+      {
+        "key": "m1-5-1",
+        "f": "2026-11-30",
+        "r": "si",
+        "primera": "2026-11-30",
+        "grupo": "espaciado"
+      },
+      {
+        "key": "m1-5-2",
+        "f": "2026-11-30",
+        "r": "si",
+        "primera": "2026-11-30",
+        "grupo": "espaciado"
+      },
+      {
+        "key": "m1-5-3",
+        "f": "2026-11-30",
+        "r": "si",
+        "primera": "2026-11-30",
+        "grupo": "espaciado"
+      },
+      {
+        "key": "m1-5-4",
+        "f": "2026-11-30",
+        "r": "si",
+        "primera": "2026-11-30",
+        "grupo": "control"
+      },
+      {
+        "key": "m1-5-5",
+        "f": "2026-11-30",
+        "r": "si",
+        "primera": "2026-11-30",
+        "grupo": "espaciado"
+      }
+    ],
+    "controles": [
+      {
+        "clase": "m0-2",
+        "f": "2026-12-01",
+        "confianza": 3,
+        "prevision": 5,
+        "aciertos": 5,
+        "total": 5
+      }
+    ],
+    "produccion": [],
+    "errores": [],
+    "semanas": {
+      "2026-11-30": 2681,
+      "2026-12-01": 15
+    }
+  }
+}
