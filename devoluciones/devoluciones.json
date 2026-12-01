@@ -2,27 +2,27 @@
   "curso": "videojuegos-desde-cero",
   "clases": {
     "m0-2": {
-      "estado": "rehacer",
+      "estado": "aprobada",
       "fecha": "2026-12-01",
-      "comentario": "El control y las explicaciones muestran que entendiste la idea. Lo que falta es lo que se entrega: el repositorio armado. Tildaste las cinco comprobaciones del taller, pero en master no hay VERSIONES.md ni proyecto de Godot de esta clase. Una comprobación se tilda cuando la verificaste, no cuando la entendiste.",
+      "comentario": "Aprobada en el nivel mínimo. Con VERSIONES.md, todos los criterios llegan al umbral. El repositorio arrastra trabajo del formato anterior (los proyectos de archivo/ y de ejercicios/m1-5 abren, y el .gitignore ya estaba), así que lo nuevo de esta clase fue fijar las versiones.",
       "criterios": [
         {
           "texto": "Repositorio limpio",
-          "ok": false,
-          "nivel": "falta",
-          "nota": "No hay un proyecto de Godot vacío para esta clase ni una carpeta elegida para él y otra para los .blend; el README tampoco lo dice. El .gitignore ya deja afuera .godot/ y los .blend1, pero no los .blend2 y siguientes, que la consigna también pide."
+          "ok": true,
+          "nivel": "umbral",
+          "nota": "Los proyectos de Godot abren y ni .godot/ ni los .blend1 están en el repositorio. Faltan dos cosas que pide la consigna: el .gitignore no cubre los .blend2 y siguientes, y el README no dice en qué carpeta va cada cosa. Tampoco hay comentarios que expliquen cada regla."
         },
         {
           "texto": "Versiones fijadas",
-          "ok": false,
-          "nivel": "falta",
-          "nota": "No existe VERSIONES.md. Tienen que figurar las versiones exactas de Godot (4.7.2, la de la revisión automática), Blender y Git."
+          "ok": true,
+          "nivel": "umbral",
+          "nota": "Están las tres versiones. La de Git conviene escribirla completa: git --version dice 2.56.0.windows.4, no 2.56. Para el nivel típico falta de dónde se descarga cada una y qué edición es (Godot estándar o .NET)."
         },
         {
           "texto": "Historia legible",
           "ok": true,
           "nivel": "umbral",
-          "nota": "Los últimos commits dicen qué contienen (por ejemplo, «Archivo el formato anterior y agrego el repositorio de práctica de m1-2»). Pero el trabajo de esta clase no tiene commits propios, y el de la entrega dice «módulo 0» cuando es la clase m0-2."
+          "nota": "«Agrego el listado de versiones a la fecha de cursar» dice qué contiene y hace una sola cosa. El de la entrega dice «módulo 0» cuando es la clase m0-2."
         },
         {
           "texto": "Explicaciones",
@@ -37,7 +37,7 @@
           "nota": "Declaraste que no usaste IA."
         }
       ],
-      "proximoPaso": "Arma en master lo que pide el taller (proyecto de Godot vacío en su carpeta, carpeta para los .blend, VERSIONES.md y el README que lo explique) en al menos dos commits separados, haz la comprobación de clonar en otra carpeta y vuelve a entregar."
+      "proximoPaso": "En la próxima explicación que escribas, acompaña cada respuesta con un ejemplo concreto de algo que fallaría o se perdería, como «si abro el proyecto con Godot 4.6, ...»."
     }
   }
 }
