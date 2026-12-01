@@ -1,4 +1,43 @@
 {
   "curso": "videojuegos-desde-cero",
-  "clases": {}
+  "clases": {
+    "m0-2": {
+      "estado": "rehacer",
+      "fecha": "2026-12-01",
+      "comentario": "El control y las explicaciones muestran que entendiste la idea. Lo que falta es lo que se entrega: el repositorio armado. Tildaste las cinco comprobaciones del taller, pero en master no hay VERSIONES.md ni proyecto de Godot de esta clase. Una comprobación se tilda cuando la verificaste, no cuando la entendiste.",
+      "criterios": [
+        {
+          "texto": "Repositorio limpio",
+          "ok": false,
+          "nivel": "falta",
+          "nota": "No hay un proyecto de Godot vacío para esta clase ni una carpeta elegida para él y otra para los .blend; el README tampoco lo dice. El .gitignore ya deja afuera .godot/ y los .blend1, pero no los .blend2 y siguientes, que la consigna también pide."
+        },
+        {
+          "texto": "Versiones fijadas",
+          "ok": false,
+          "nivel": "falta",
+          "nota": "No existe VERSIONES.md. Tienen que figurar las versiones exactas de Godot (4.7.2, la de la revisión automática), Blender y Git."
+        },
+        {
+          "texto": "Historia legible",
+          "ok": true,
+          "nivel": "umbral",
+          "nota": "Los últimos commits dicen qué contienen (por ejemplo, «Archivo el formato anterior y agrego el repositorio de práctica de m1-2»). Pero el trabajo de esta clase no tiene commits propios, y el de la entrega dice «módulo 0» cuando es la clase m0-2."
+        },
+        {
+          "texto": "Explicaciones",
+          "ok": true,
+          "nivel": "umbral",
+          "nota": "La de .godot/ está bien: es caché y se regenera. Las otras dos se quedan cortas. «Perdería respaldo» habla de GitHub, no de Git, que te deja volver a una versión que andaba y ver qué cambió. «Incompatibilidad multidispositivo» necesita un ejemplo concreto de qué fallaría."
+        },
+        {
+          "texto": "Uso de IA",
+          "ok": true,
+          "nivel": "tipico",
+          "nota": "Declaraste que no usaste IA."
+        }
+      ],
+      "proximoPaso": "Arma en master lo que pide el taller (proyecto de Godot vacío en su carpeta, carpeta para los .blend, VERSIONES.md y el README que lo explique) en al menos dos commits separados, haz la comprobación de clonar en otra carpeta y vuelve a entregar."
+    }
+  }
 }
